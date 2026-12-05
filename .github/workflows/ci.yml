@@ -11,9 +11,9 @@ permissions:
 
 jobs:
   check:
-    # GitHub-hosted by default; the CI_RUNNER repository variable can name
-    # another runner without a change here.
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    # GitHub-hosted only: this repository is public, and a pull request from a
+    # fork must never run on a self-hosted runner.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
