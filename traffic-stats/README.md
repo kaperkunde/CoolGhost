@@ -26,7 +26,7 @@ Only `/v0/pipes/*` needs to be public; the root `Caddyfile` sends nothing else t
 
 ### Supported pipes
 
-`api_kpis`, `api_active_visitors`, `api_top_pages`, `api_top_sources`, `api_top_locations` (and their `*_v2` variants). Unimplemented pipes return an empty result set so the dashboard degrades gracefully.
+`api_kpis`, `api_active_visitors`, `api_top_pages`, `api_top_sources`, `api_top_locations`, `api_top_devices` (and their `*_v2` variants). Unimplemented pipes return an empty result set so the dashboard degrades gracefully.
 
 ## Configuration
 

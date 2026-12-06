@@ -196,6 +196,25 @@ const topLocations: PipeHandler = async ({siteUuid, query}) => {
   return envelope(rows.map((r) => ({location: r.location, visits: Number(r.visits)})));
 };
 
+const topDevices: PipeHandler = async ({siteUuid, query}) => {
+  const {whereSql, queryParams, limit, skip} = buildHitsFilter(siteUuid, query);
+  const ch = getClickHouse();
+  const result = await ch.query({
+    query: `
+      SELECT device, uniqExact(session_id) AS visits
+      FROM mv_hits
+      WHERE ${whereSql}
+      GROUP BY device
+      ORDER BY visits DESC
+      LIMIT {skip:UInt32}, {limit:UInt32}
+    `,
+    query_params: {...queryParams, skip, limit},
+    format: 'JSONEachRow'
+  });
+  const rows = await result.json<{device: string; visits: string}>();
+  return envelope(rows.map((r) => ({device: r.device, visits: Number(r.visits)})));
+};
+
 const handlers: Partial<Record<GhostPipeName, PipeHandler>> = {
   api_active_visitors: activeVisitors,
   api_active_visitors_v2: activeVisitors,
@@ -206,7 +225,9 @@ const handlers: Partial<Record<GhostPipeName, PipeHandler>> = {
   api_top_sources: topSources,
   api_top_sources_v2: topSources,
   api_top_locations: topLocations,
-  api_top_locations_v2: topLocations
+  api_top_locations_v2: topLocations,
+  api_top_devices: topDevices,
+  api_top_devices_v2: topDevices
 };
 
 const defaultHandler: PipeHandler = async () => envelope([]);
