@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: CoolGhost support
+    url: https://support.kaperkun.de/kaperkunde/coolghost
+    about: Report a problem or send an idea. Leave out passwords, tokens and other secrets.

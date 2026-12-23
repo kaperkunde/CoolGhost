@@ -154,6 +154,16 @@ For ClickHouse, copy its volume the same way with the `clickhouse` service stopp
 - **Analytics tables are missing.** The schema is created only when ClickHouse's volume is empty. If that first start failed partway, remove the `ghost-clickhouse-data` volume (losing any analytics in it) and start again.
 - **`traffic-analytics` fails with `exec format error`.** The server is not amd64 (see [Prerequisites](#prerequisites)).
 
+## Support
+
+If something doesn't work and [Troubleshooting](#troubleshooting) doesn't cover it, or you have an idea for the stack, use the [CoolGhost support page](https://support.kaperkun.de/kaperkunde/coolghost). You can also open an [issue on GitHub](https://github.com/kaperkunde/CoolGhost/issues). The stack never sends a report by itself.
+
+For a problem, it helps to include:
+
+- the commit of this repository you deployed, and `GHOST_VERSION`, `MYSQL_VERSION` or `TRAFFIC_ANALYTICS_VERSION` if you set them,
+- whether you run it on Coolify or with plain Docker Compose,
+- the log lines of the service that fails (in Coolify's logs, or with `docker compose logs <service>`). Take out passwords, tokens and other secrets first, and your visitors' or members' personal data such as email and IP addresses.
+
 ## License
 
 [MIT](LICENSE)
